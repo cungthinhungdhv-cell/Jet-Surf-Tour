@@ -635,6 +635,46 @@
             color: #FF6B35;
         }
 
+        /* Сейчас нет (сезон 2026 закрыт): пункт пакета и недоступный пакет */
+        .pricing-list li.now-off {
+            color: #aaa;
+        }
+        .pricing-list li.now-off::before {
+            content: '\2715';
+            color: #bbb;
+        }
+        .pricing-list li.now-off .off-text {
+            text-decoration: line-through;
+        }
+        .now-off-tag {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 8px;
+            border-radius: 10px;
+            background: #f1f1f1;
+            color: #888;
+            font-size: 0.8em;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .pricing-card.unavailable {
+            opacity: 0.55;
+            filter: grayscale(0.7);
+        }
+        .pricing-card.unavailable:hover {
+            transform: none;
+        }
+        .pricing-unavailable {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            border-radius: 30px;
+            background: #eceff1;
+            color: #607d8b;
+            font-weight: 600;
+            margin-top: 25px;
+        }
+
         .pricing-book-btn {
             display: flex;
             align-items: center;
@@ -1066,9 +1106,9 @@
                 <p><strong>Что Вас ждёт:</strong></p>
                 <ul>
                     <li>Катание на моторизированном сёрфе — встанете на доску даже без опыта</li>
-                    <li>Возможность аэросъёмки с дрона в 4K*</li>
                     <li>Фотосессия на берегу с доской и экипировкой</li>
-                    <li>Вся экипировка и напитки включены во время занятия</li>
+                    <li>Вся экипировка включена</li>
+                    <li style="color:#999">Аэросъёмка с дрона в 4K и напитки — вернутся с новым сезоном</li>
                 </ul>
             </div>
         </div>
@@ -1085,12 +1125,12 @@
                 <div class="advantage-card">
                     <span class="advantage-icon">🎬</span>
                     <h3 class="advantage-title">Эпичный контент</h3>
-                    <p class="advantage-text">Фотосессия на берегу и возможность аэросъёмки с дрона в 4K. Готовый контент для Instagram, TikTok и просто на память.</p>
+                    <p class="advantage-text">Фотосессия на берегу — готовый контент для Instagram, TikTok и просто на память. Аэросъёмка с дрона в 4K вернётся с новым сезоном.</p>
                 </div>
                 <div class="advantage-card">
                     <span class="advantage-icon">🏅</span>
                     <h3 class="advantage-title">Память на всю жизнь</h3>
-                    <p class="advantage-text">Именной сертификат, все фото и видео с занятия — заберёте с собой в тот же день. Крутая история для друзей.</p>
+                    <p class="advantage-text">Именной сертификат и фото с занятия — заберёте с собой в тот же день. Крутая история для друзей.</p>
                 </div>
             </div>
         </div>
@@ -1188,10 +1228,10 @@
                     <ul class="pricing-list">
                         <li>1 час катания на джетсёрфе</li>
                         <li>Фотосессия на берегу с доской</li>
-                        <li>Съёмка с дрона* + все исходники</li>
-                        <li>Напитки во время занятия</li>
+                        <li class="now-off"><span class="off-text">Съёмка с дрона* + все исходники</span><span class="now-off-tag">сейчас нет</span></li>
+                        <li class="now-off"><span class="off-text">Напитки во время занятия</span><span class="now-off-tag">сейчас нет</span></li>
                         <li>Именной сертификат</li>
-                        <li>Связь с инструктором через водонепроницаемый интерком BBTalkin</li>
+                        <li class="now-off"><span class="off-text">Связь с инструктором через водонепроницаемый интерком BBTalkin</span><span class="now-off-tag">сейчас нет</span></li>
                         <li>Вся экипировка включена</li>
                     </ul>
                     <a href="https://t.me/Vietnam_Translator" target="_blank" class="pricing-book-btn" id="book-btn-basic">
@@ -1200,8 +1240,8 @@
                 </div>
 
                 <!-- Premium Package -->
-                <div class="pricing-card premium">
-                    <span class="pricing-badge">Премиум</span>
+                <div class="pricing-card premium unavailable">
+                    <span class="pricing-badge">Премиум · сейчас недоступен</span>
                     <h3>JetSurf + Pro видео</h3>
                     <div class="pricing-price" id="price-premium">$210<span>за 1 человека</span></div>
                     <ul class="pricing-list">
@@ -1210,13 +1250,11 @@
                         <li class="bonus">Профессиональный монтаж ролика</li>
                         <li class="bonus">4K видео для Instagram и TikTok</li>
                     </ul>
-                    <a href="https://t.me/Vietnam_Translator" target="_blank" class="pricing-book-btn" id="book-btn-premium">
-                        📩 Узнать о новом сезоне
-                    </a>
+                    <span class="pricing-unavailable" id="premium-unavailable">Недоступен в этом сезоне</span>
                 </div>
             </div>
 
-            <p style="max-width: 900px; margin: 20px auto 0; color: #888; font-size: 0.9em; text-align: center;">* В базовом пакете инструктор снимает с дрона сам — когда вы уверенно держитесь на доске. Если хотите гарантированную съёмку на протяжении всего катания — выбирайте «Премиум» с отдельным оператором.</p>
+            <p style="max-width: 900px; margin: 20px auto 0; color: #888; font-size: 0.9em; text-align: center;">* Съёмки с дрона, напитков и интеркома сейчас нет — вернутся с новым сезоном. Тогда в базовом пакете инструктор снимает с дрона сам, когда вы уверенно держитесь на доске, а гарантированная съёмка всего катания — в «Премиум» с отдельным оператором.</p>
 
 
             <div class="pricing-note">
