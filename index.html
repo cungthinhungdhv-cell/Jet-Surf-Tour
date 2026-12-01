@@ -532,7 +532,8 @@
 
         .pricing-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 460px);
+            justify-content: center;
             gap: 30px;
             max-width: 900px;
             margin: 0 auto;
@@ -633,25 +634,6 @@
         .pricing-card.premium .pricing-list li.bonus::before {
             content: '\2605';
             color: #FF6B35;
-        }
-
-        /* Недоступный пакет (сезон 2026 закрыт) */
-        .pricing-card.unavailable {
-            opacity: 0.55;
-            filter: grayscale(0.7);
-        }
-        .pricing-card.unavailable:hover {
-            transform: none;
-        }
-        .pricing-unavailable {
-            display: block;
-            text-align: center;
-            padding: 15px;
-            border-radius: 30px;
-            background: #eceff1;
-            color: #607d8b;
-            font-weight: 600;
-            margin-top: 25px;
         }
 
         .pricing-book-btn {
@@ -1196,7 +1178,6 @@
             <div class="pricing-grid">
                 <!-- Basic Package -->
                 <div class="pricing-card">
-                    <span class="pricing-badge">Базовый</span>
                     <h3>JetSurf Experience</h3>
                     <div class="pricing-price" id="price-basic">$150<span>за 1 человека</span></div>
                     <ul class="pricing-list">
@@ -1209,20 +1190,6 @@
                     <a href="https://t.me/Vietnam_Translator" target="_blank" class="pricing-book-btn" id="book-btn-basic">
                         📩 Узнать о новом сезоне
                     </a>
-                </div>
-
-                <!-- Premium Package -->
-                <div class="pricing-card premium unavailable">
-                    <span class="pricing-badge">Премиум · сейчас недоступен</span>
-                    <h3>JetSurf + Pro видео</h3>
-                    <div class="pricing-price" id="price-premium">$210<span>за 1 человека</span></div>
-                    <ul class="pricing-list">
-                        <li>Всё из пакета «Базовый»</li>
-                        <li class="bonus">Персональный оператор дрона</li>
-                        <li class="bonus">Профессиональный монтаж ролика</li>
-                        <li class="bonus">4K видео для Instagram и TikTok</li>
-                    </ul>
-                    <span class="pricing-unavailable" id="premium-unavailable">Недоступен в этом сезоне</span>
                 </div>
             </div>
 
@@ -1288,7 +1255,7 @@
 
         if (isAgentMode) {
             document.addEventListener('DOMContentLoaded', () => {
-                ['book-btn-basic', 'book-btn-premium', 'reviews-inline', 'footer-nhung', 'book-btn-footer', 'reviews-footer', 'season-closed-contact', 'season-closed-link'].forEach(id => {
+                ['book-btn-basic', 'reviews-inline', 'footer-nhung', 'book-btn-footer', 'reviews-footer', 'season-closed-contact', 'season-closed-link'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.classList.add('agent-hidden');
                 });
@@ -1297,9 +1264,7 @@
                 const markup = agentMarkupPerPerson + agentMarkupTotal;
                 if (markup > 0) {
                     const basicEl = document.getElementById('price-basic');
-                    const premiumEl = document.getElementById('price-premium');
                     if (basicEl) basicEl.innerHTML = '$' + (150 + markup) + '<span>за 1 человека</span>';
-                    if (premiumEl) premiumEl.innerHTML = '$' + (210 + markup) + '<span>за 1 человека</span>';
                 }
 
                 document.querySelectorAll('.tour-nav-btn[href]').forEach(link => {
@@ -1349,9 +1314,8 @@
         }
 
         async function refreshPackagePrices() {
-            const [basic, premium, fx] = await Promise.all([
+            const [basic, fx] = await Promise.all([
                 fetchJson(PRICE_API + '?adults=1'),
-                fetchJson(PRICE_API + '?adults=1&upgrades=1'),
                 fetchJson('https://open.er-api.com/v6/latest/USD'),
             ]);
             const rate = fx && fx.rates && fx.rates.VND;
@@ -1365,7 +1329,6 @@
                 if (note) el.appendChild(note);
             };
             set('price-basic', basic);
-            set('price-premium', premium);
         }
 
         document.addEventListener('DOMContentLoaded', refreshPackagePrices);
