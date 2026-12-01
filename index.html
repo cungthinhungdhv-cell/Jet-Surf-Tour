@@ -29,6 +29,35 @@
             box-shadow: 0 20px 60px rgba(0,0,0,0.1);
         }
 
+        /* Сезон закрыт */
+        .season-closed {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-bottom: 3px solid #ffb300;
+            color: #4e342e;
+            text-align: center;
+            padding: 18px 16px;
+        }
+        .season-closed strong {
+            display: block;
+            font-size: 1.25em;
+            margin-bottom: 6px;
+        }
+        .season-closed p {
+            margin: 0 auto;
+            max-width: 640px;
+            line-height: 1.5;
+        }
+        .season-closed a {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 9px 20px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #006994 0%, #00A896 100%);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
         /* Tour Navigation */
         .tour-nav {
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
@@ -982,6 +1011,13 @@
 <a href="https://cham.itripster.com/" target="_blank" class="tour-nav-btn">Остров Чам</a>
 </nav>
 
+        <!-- Сезон закрыт (01.12.2026): партнёр на зиму уехал, вернёмся в следующем году -->
+        <div class="season-closed" id="season-closed">
+            <strong>⏸ Сезон JetSurf в Дананге закрыт</strong>
+            <p>Катания вернутся в следующем году.<span id="season-closed-contact"> Напишите Ньунг — подскажем, когда откроется новый сезон.</span></p>
+            <a href="https://t.me/Vietnam_Translator" target="_blank" id="season-closed-link">Узнать о новом сезоне</a>
+        </div>
+
         <!-- Header -->
         <div class="header">
             <video id="hero-video" class="header-video" autoplay muted loop playsinline>
@@ -1159,7 +1195,7 @@
                         <li>Вся экипировка включена</li>
                     </ul>
                     <a href="https://t.me/Vietnam_Translator" target="_blank" class="pricing-book-btn" id="book-btn-basic">
-                        📩 Забронировать
+                        📩 Узнать о новом сезоне
                     </a>
                 </div>
 
@@ -1175,7 +1211,7 @@
                         <li class="bonus">4K видео для Instagram и TikTok</li>
                     </ul>
                     <a href="https://t.me/Vietnam_Translator" target="_blank" class="pricing-book-btn" id="book-btn-premium">
-                        📩 Забронировать
+                        📩 Узнать о новом сезоне
                     </a>
                 </div>
             </div>
@@ -1226,7 +1262,7 @@
             <p style="margin-top: 10px; opacity: 0.8;" id="footer-nhung">Ньунг - Переводчик · Гид · Визы | Вьетнамский | Русский | Английский</p>
             <a href="https://t.me/Vietnam_Translator" target="_blank" class="book-btn book-btn-footer" id="book-btn-footer">
                 <span>📩</span>
-                <span>Забронировать</span>
+                <span>Узнать о новом сезоне</span>
             </a>
             <a href="https://t.me/nhung_translator_danang_reviews" target="_blank" class="reviews-btn" id="reviews-footer">
                 <span>💬</span>
@@ -1244,7 +1280,7 @@
 
         if (isAgentMode) {
             document.addEventListener('DOMContentLoaded', () => {
-                ['book-btn-basic', 'book-btn-premium', 'reviews-inline', 'footer-nhung', 'book-btn-footer', 'reviews-footer'].forEach(id => {
+                ['book-btn-basic', 'book-btn-premium', 'reviews-inline', 'footer-nhung', 'book-btn-footer', 'reviews-footer', 'season-closed-contact', 'season-closed-link'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.classList.add('agent-hidden');
                 });
