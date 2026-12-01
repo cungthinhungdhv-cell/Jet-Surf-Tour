@@ -635,28 +635,7 @@
             color: #FF6B35;
         }
 
-        /* Сейчас нет (сезон 2026 закрыт): пункт пакета и недоступный пакет */
-        .pricing-list li.now-off {
-            color: #aaa;
-        }
-        .pricing-list li.now-off::before {
-            content: '\2715';
-            color: #bbb;
-        }
-        .pricing-list li.now-off .off-text {
-            text-decoration: line-through;
-        }
-        .now-off-tag {
-            display: inline-block;
-            margin-left: 6px;
-            padding: 1px 8px;
-            border-radius: 10px;
-            background: #f1f1f1;
-            color: #888;
-            font-size: 0.8em;
-            text-decoration: none;
-            white-space: nowrap;
-        }
+        /* Недоступный пакет (сезон 2026 закрыт) */
         .pricing-card.unavailable {
             opacity: 0.55;
             filter: grayscale(0.7);
@@ -1082,7 +1061,7 @@
             <div class="header-info">
                 <div class="header-info-item">
                     <strong>Длительность</strong>
-                    1.5 часа
+                    2 часа
                 </div>
                 <div class="header-info-item">
                     <strong>Локация</strong>
@@ -1107,8 +1086,7 @@
                 <ul>
                     <li>Катание на моторизированном сёрфе — встанете на доску даже без опыта</li>
                     <li>Фотосессия на берегу с доской и экипировкой</li>
-                    <li>Вся экипировка включена</li>
-                    <li style="color:#999">Аэросъёмка с дрона в 4K и напитки — вернутся с новым сезоном</li>
+                    <li>Вся экипировка и напитки включены во время занятия</li>
                 </ul>
             </div>
         </div>
@@ -1125,7 +1103,7 @@
                 <div class="advantage-card">
                     <span class="advantage-icon">🎬</span>
                     <h3 class="advantage-title">Эпичный контент</h3>
-                    <p class="advantage-text">Фотосессия на берегу — готовый контент для Instagram, TikTok и просто на память. Аэросъёмка с дрона в 4K вернётся с новым сезоном.</p>
+                    <p class="advantage-text">Фотосессия на берегу — готовый контент для Instagram, TikTok и просто на память.</p>
                 </div>
                 <div class="advantage-card">
                     <span class="advantage-icon">🏅</span>
@@ -1170,8 +1148,8 @@
                 <div class="timeline-content">
                     <div class="time-marker"></div>
                     <div class="event-header">
-                        <div class="event-time">7:30 – 8:30</div>
-                        <h2 class="event-title">Час на воде — чистый адреналин</h2>
+                        <div class="event-time">7:30 – 9:00</div>
+                        <h2 class="event-title">Полтора часа на воде — чистый адреналин</h2>
                     </div>
                     <p class="event-description">
                         Скорость, волны, брызги и ощущение полёта
@@ -1179,11 +1157,7 @@
                     <div class="sub-events">
                         <div class="sub-event">
                             <div class="sub-event-title">🌊 Катание на JetSurf</div>
-                            <p class="sub-event-description">Рассекаете волны на моторизированной доске. Инструктор всегда на связи через водонепроницаемый интерком BBTalkin — подсказывает и направляет в реальном времени</p>
-                        </div>
-                        <div class="sub-event">
-                            <div class="sub-event-title">🎬 Съёмка с дрона*</div>
-                            <p class="sub-event-description">Если вы уверенно держитесь на доске — инструктор поднимает дрон и снимает эпичные кадры в 4K. Все исходники ваши</p>
+                            <p class="sub-event-description">Рассекаете волны на моторизированной доске, инструктор рядом — подсказывает и направляет</p>
                         </div>
                     </div>
                 </div>
@@ -1195,7 +1169,7 @@
                 <div class="timeline-content">
                     <div class="time-marker"></div>
                     <div class="event-header">
-                        <div class="event-time">8:30</div>
+                        <div class="event-time">9:00</div>
                         <h2 class="event-title">Финиш и сертификат</h2>
                     </div>
                     <p class="event-description">
@@ -1207,8 +1181,8 @@
                             <p class="sub-event-description">Красивый сертификат на память — для полки, для сторис или просто чтобы похвастаться друзьям</p>
                         </div>
                         <div class="sub-event">
-                            <div class="sub-event-title">📲 Все фото и видео — сразу вам</div>
-                            <p class="sub-event-description">Получите все исходники в тот же день. Готовый контент для Instagram и TikTok</p>
+                            <div class="sub-event-title">📲 Все фото — сразу вам</div>
+                            <p class="sub-event-description">Получите все фото в тот же день. Готовый контент для Instagram и TikTok</p>
                         </div>
                     </div>
                 </div>
@@ -1228,10 +1202,8 @@
                     <ul class="pricing-list">
                         <li>1,5 часа катания на джетсёрфе</li>
                         <li>Фотосессия на берегу с доской</li>
-                        <li class="now-off"><span class="off-text">Съёмка с дрона* + все исходники</span><span class="now-off-tag">сейчас нет</span></li>
-                        <li class="now-off"><span class="off-text">Напитки во время занятия</span><span class="now-off-tag">сейчас нет</span></li>
+                        <li>Напитки во время занятия</li>
                         <li>Именной сертификат</li>
-                        <li class="now-off"><span class="off-text">Связь с инструктором через водонепроницаемый интерком BBTalkin</span><span class="now-off-tag">сейчас нет</span></li>
                         <li>Вся экипировка включена</li>
                     </ul>
                     <a href="https://t.me/Vietnam_Translator" target="_blank" class="pricing-book-btn" id="book-btn-basic">
@@ -1253,8 +1225,6 @@
                     <span class="pricing-unavailable" id="premium-unavailable">Недоступен в этом сезоне</span>
                 </div>
             </div>
-
-            <p style="max-width: 900px; margin: 20px auto 0; color: #888; font-size: 0.9em; text-align: center;">* Съёмки с дрона, напитков и интеркома сейчас нет — вернутся с новым сезоном. Тогда в базовом пакете инструктор снимает с дрона сам, когда вы уверенно держитесь на доске, а гарантированная съёмка всего катания — в «Премиум» с отдельным оператором.</p>
 
 
             <div class="pricing-note">
